@@ -1,0 +1,9 @@
+/* The look, in one place. One typeface, one weight, one text size. */
+@font-face { font-family: "Inter Tight"; src: url("./fonts/inter-tight.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bruto-paper: #fff;
+  --bruto-ink: #000;
+  --bruto-link: #00f;
+  --bruto-font: "Inter Tight", Helvetica, Arial, sans-serif;
+  --bruto-size: clamp(17px, 1.3vw, 21px);
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "bruto-ui",
+  "homepage": "https://brutoui.space",
+  "items": [
+    {
+      "name": "pile",
+      "type": "registry:component",
+      "title": "Pile",
+      "description": "A pile of photos you can grab, throw and tidy up.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/pile/pile.tsx",
+          "type": "registry:component",
+          "target": "@components/pile/pile.tsx"
+        },
+        {
+          "path": "components/pile/pile.css",
+          "type": "registry:component",
+          "target": "@components/pile/pile.css"
+        }
+      ]
+    }
+  ]
+}

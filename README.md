@@ -1,0 +1,104 @@
+# Bruto UI
+
+Website components with taste. Start from one, then keep designing.
+
+[![A pile of photos being thrown around the screen](.github/pile.gif)](https://brutoui.space)
+
+**[Throw the photos yourself](https://brutoui.space)**
+
+## Free and paid
+
+Some components are free and live in this repo. The others are part of the paid library, which is coming soon: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
+
+| Component | What it is | |
+|---|---|---|
+| [Pile](components/pile) | A pile of photos you can grab, throw and tidy up | Free |
+
+More free ones will land here. Star the repo to find it again.
+
+## Add Pile to your site
+
+You need React 19. If your project uses [shadcn](https://ui.shadcn.com/docs/installation):
+
+```bash
+npx shadcn@latest add ftosses/bruto-ui/pile
+```
+
+If it doesn't, copy the two files in [`components/pile`](components/pile) and install Motion:
+
+```bash
+npm install motion
+```
+
+Then use it with your own photos:
+
+```tsx
+import { Pile } from "@/components/pile/pile";
+
+const photo = (src: string) => (
+  <img src={src} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+);
+
+// Keep the list outside your component, so the pile isn't laid out again on every render.
+const work = [
+  { id: "poster", label: "Poster for a show", ratio: 0.8, content: photo("/poster.jpg") },
+  { id: "chair", label: "Red chair", ratio: 1.2, content: photo("/chair.jpg") },
+];
+
+export default function Work() {
+  return <Pile label="Selected work" items={work} float />;
+}
+```
+
+A card can hold anything you can draw on a page, as long as it has no links or buttons inside: the whole card is a button.
+
+## What it does
+
+- **Drag or throw** a card. Hold it by a corner and it turns.
+- **Click** a card to see it big. Click again or press Escape to put it back.
+- **Keyboard:** Tab to a card, Enter to open it, arrows to move it, Shift for bigger steps.
+- **Next** and **Tidy up** show every card without dragging.
+- **Touch:** swiping up or down still scrolls the page.
+- **Reduced motion:** cards change place at once, with no travel.
+
+## Options
+
+| Prop | Default | |
+|---|---|---|
+| `items` | | `id`, `label`, `content`, and optional `size` and `ratio` |
+| `label` | | Names the pile for screen readers |
+| `under` | | Sits under the cards: a title, a wordmark |
+| `float` | `false` | The cards drift a little |
+| `entrance` | `"throw"` | `"throw"` from below, or `"drop"` from above |
+| `seed` | `1` | Changes how the cards land |
+| `wait` | `0` | Seconds before the first card comes in |
+| `ready` | `true` | `false` holds the entrance, for instance until photos load |
+| `cleared` | `false` | `true` sends the cards off the screen |
+| `free` | `false` | Touch grabs in any direction. Only for pages that don't scroll |
+| `head` | `0` | Pixels to keep clear at the top, for a header |
+
+`size` is the card's width as a share of the stage's shorter side (0.5). `ratio` is width divided by height (0.8).
+
+## Make it yours
+
+The code is in your project, so change anything. For the basics, set these in your CSS:
+
+```css
+.pile {
+  --pile-height: 80svh;
+  --bruto-link: #00f; /* buttons and focus */
+  --bruto-size: 18px; /* button text */
+}
+```
+
+## Run the demo
+
+```bash
+npm install && npm run dev
+```
+
+## Licence
+
+The code is [MIT](LICENSE): use it in personal and client work, paid or not. The demo typeface is Inter Tight, under the [Open Font License](demo/fonts/OFL.txt). The demo photos, the name and the logo are not part of the licence.
+
+Made by [@ftosses](https://x.com/ftosses).
