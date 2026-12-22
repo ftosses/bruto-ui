@@ -1,0 +1,15 @@
+name: Something is broken
+description: Tell us what went wrong
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes: { label: Component, placeholder: Pile }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What you did, what you expected and what you saw. A screen recording helps a lot." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and framework, placeholder: "Safari on iPhone, Next.js" }

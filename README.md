@@ -2,19 +2,22 @@
 
 Website components with taste. Start from one, then keep designing.
 
+[![CI](https://img.shields.io/github/actions/workflow/status/ftosses/bruto-ui/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ftosses/bruto-ui/actions) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111?style=flat-square)](LICENSE) ![React 19](https://img.shields.io/badge/React-19-111111?style=flat-square)
+
 [![A pile of photos being thrown around the screen](.github/pile.gif)](https://brutoui.space)
 
 **[Throw the photos yourself](https://brutoui.space)**
 
-## Free and paid
+## Components
 
-Some components are free and live in this repo. The others are part of the paid library, which is coming soon: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
+<table>
+<tr>
+<td width="50%" valign="top"><img src=".github/corners.gif" alt="Four photos fill the screen and grow as the pointer gets closer" width="100%"><br><b>Corners</b> <sup>Paid, coming soon</sup><br><sub>A menu made of four photos that grow as you get closer.</sub></td>
+<td width="50%" valign="top"><img src=".github/drawers.gif" alt="Rows of a project list open one by one like drawers" width="100%"><br><b>Drawers</b> <sup>Paid, coming soon</sup><br><sub>A project list where every row opens like a drawer.</sub></td>
+</tr>
+</table>
 
-| Component | What it is | |
-|---|---|---|
-| [Pile](components/pile) | A pile of photos you can grab, throw and tidy up | Free |
-| Corners | A menu made of four photos that grow as you get closer | Paid, coming soon |
-| Drawers | A project list where every row opens like a drawer | Paid, coming soon |
+**[Pile](components/pile)**, the one at the top, is free and its code is in this repo. Corners and Drawers are part of the paid library: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
 
 More free ones will land here. Star the repo to find it again.
 
@@ -99,8 +102,12 @@ The code is in your project, so change anything. For the basics, set these in yo
 npm install && npm run dev
 ```
 
+## Something missing or broken?
+
+[Open an issue](https://github.com/ftosses/bruto-ui/issues/new/choose). To change the code, read [how to contribute](CONTRIBUTING.md).
+
 ## Licence
 
-The code is [MIT](LICENSE): use it in personal and client work, paid or not. The demo typeface is Inter Tight, under the [Open Font License](demo/fonts/OFL.txt). The demo photos, the name and the logo are not part of the licence.
+The code in this repo is [MIT](LICENSE): use it in personal and client work, paid or not. The demo typeface is Inter Tight, under the [Open Font License](demo/fonts/OFL.txt). The demo photos, the name and the logo are not part of the licence.
 
 Made by [@ftosses](https://x.com/ftosses).

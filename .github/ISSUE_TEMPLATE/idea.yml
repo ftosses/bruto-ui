@@ -1,0 +1,11 @@
+name: Ask for a component
+description: What would you like to see next?
+labels: [enhancement]
+body:
+  - type: textarea
+    id: job
+    attributes: { label: What it does and where you would use it }
+    validations: { required: true }
+  - type: textarea
+    id: links
+    attributes: { label: Links to sites that do something like it }
