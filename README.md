@@ -13,6 +13,8 @@ Some components are free and live in this repo. The others are part of the paid 
 | Component | What it is | |
 |---|---|---|
 | [Pile](components/pile) | A pile of photos you can grab, throw and tidy up | Free |
+| Corners | A menu made of four photos that grow as you get closer | Paid, coming soon |
+| Drawers | A project list where every row opens like a drawer | Paid, coming soon |
 
 More free ones will land here. Star the repo to find it again.
 
