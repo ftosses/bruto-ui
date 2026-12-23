@@ -23,6 +23,27 @@
           "target": "@components/pile/pile.css"
         }
       ]
+    },
+    {
+      "name": "knock",
+      "type": "registry:component",
+      "title": "Knock",
+      "description": "A word as wide as the page. Hit the letters and they find their way home.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/knock/knock.tsx",
+          "type": "registry:component",
+          "target": "@components/knock/knock.tsx"
+        },
+        {
+          "path": "components/knock/knock.css",
+          "type": "registry:component",
+          "target": "@components/knock/knock.css"
+        }
+      ]
     }
   ]
 }

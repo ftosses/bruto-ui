@@ -4,3 +4,4 @@ body { margin: 0; color: var(--bruto-ink); font: 400 var(--bruto-size)/1.3 var(-
 .pile { --pile-height: calc(100svh - 56px); }
 .pile__bar { padding: 6px 20px; }
 .word { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; overflow: hidden; font-weight: 400; font-size: min(41vw, 118svh); line-height: 1; letter-spacing: -.055em; }
+.end { padding: 80px 20px 20px; overflow: clip; }

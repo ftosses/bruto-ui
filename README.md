@@ -12,30 +12,37 @@ Website components with taste. Start from one, then keep designing.
 
 <table>
 <tr>
+<td width="50%" valign="top"><img src=".github/pile.gif" alt="A pile of photos being thrown around" width="100%"><br><b><a href="components/pile">Pile</a></b> <sup>Free</sup><br><sub>Photos you can grab, throw and tidy up.</sub></td>
+<td width="50%" valign="top"><img src=".github/knock.gif" alt="The pointer hits the letters of a giant word and they bounce back" width="100%"><br><b><a href="components/knock">Knock</a></b> <sup>Free</sup><br><sub>A word as wide as the page. Hit the letters and they find their way home.</sub></td>
+</tr>
+<tr>
 <td width="50%" valign="top"><img src=".github/corners.gif" alt="Four photos fill the screen and grow as the pointer gets closer" width="100%"><br><b>Corners</b> <sup>Paid, coming soon</sup><br><sub>A menu made of four photos that grow as you get closer.</sub></td>
 <td width="50%" valign="top"><img src=".github/drawers.gif" alt="Rows of a project list open one by one like drawers" width="100%"><br><b>Drawers</b> <sup>Paid, coming soon</sup><br><sub>A project list where every row opens like a drawer.</sub></td>
 </tr>
 </table>
 
-**[Pile](components/pile)**, the one at the top, is free and its code is in this repo. Corners and Drawers are part of the paid library: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
+Pile and Knock are free and their code is in this repo. Corners and Drawers are part of the paid library: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
 
 More free ones will land here. Star the repo to find it again.
 
-## Add Pile to your site
+## Install
 
 You need React 19. If your project uses [shadcn](https://ui.shadcn.com/docs/installation):
 
 ```bash
 npx shadcn@latest add ftosses/bruto-ui/pile
+npx shadcn@latest add ftosses/bruto-ui/knock
 ```
 
-If it doesn't, copy the two files in [`components/pile`](components/pile) and install Motion:
+If it doesn't, copy the folder of the one you want from [`components`](components) and install Motion:
 
 ```bash
 npm install motion
 ```
 
-Then use it with your own photos:
+## Pile
+
+Use it with your own photos:
 
 ```tsx
 import { Pile } from "@/components/pile/pile";
@@ -57,7 +64,7 @@ export default function Work() {
 
 A card can hold anything you can draw on a page, as long as it has no links or buttons inside: the whole card is a button.
 
-## What it does
+### What it does
 
 - **Drag or throw** a card. Hold it by a corner and it turns.
 - **Click** a card to see it big. Click again or press Escape to put it back.
@@ -66,7 +73,7 @@ A card can hold anything you can draw on a page, as long as it has no links or b
 - **Touch:** swiping up or down still scrolls the page.
 - **Reduced motion:** cards change place at once, with no travel.
 
-## Options
+### Options
 
 | Prop | Default | |
 |---|---|---|
@@ -84,7 +91,7 @@ A card can hold anything you can draw on a page, as long as it has no links or b
 
 `size` is the card's width as a share of the stage's shorter side (0.5). `ratio` is width divided by height (0.8).
 
-## Make it yours
+### Make it yours
 
 The code is in your project, so change anything. For the basics, set these in your CSS:
 
@@ -95,6 +102,27 @@ The code is in your project, so change anything. For the basics, set these in yo
   --bruto-size: 18px; /* button text */
 }
 ```
+
+## Knock
+
+```tsx
+import { Knock } from "@/components/knock/knock";
+
+export default function Footer() {
+  return <Knock text="Hello" />;
+}
+```
+
+The word fills the width of whatever it is in, in the font of your page. Swipe through the letters, or click to make them jump. Short words work best.
+
+| Prop | Default | |
+|---|---|---|
+| `text` | | The word |
+| `as` | `"p"` | The tag: `"p"`, `"h1"`, `"h2"` or `"div"` |
+| `force` | `1` | How hard the pointer hits |
+| `spring` | `1` | How fast the letters go home. Lower is lazier |
+
+Screen readers get the plain word. With reduced motion, the letters stay still.
 
 ## Run the demo
 
