@@ -4,6 +4,94 @@
   "homepage": "https://brutoui.space",
   "items": [
     {
+      "name": "stretch",
+      "type": "registry:component",
+      "title": "Stretch",
+      "description": "A full-screen menu. The word closest to the pointer gets taller.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/stretch/stretch.tsx",
+          "type": "registry:component",
+          "target": "@components/stretch/stretch.tsx"
+        },
+        {
+          "path": "components/stretch/stretch.css",
+          "type": "registry:component",
+          "target": "@components/stretch/stretch.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#stretch"
+    },
+    {
+      "name": "corners",
+      "type": "registry:component",
+      "title": "Corners",
+      "description": "Four photos that grow as you get closer, then move to the corners.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/corners/corners.tsx",
+          "type": "registry:component",
+          "target": "@components/corners/corners.tsx"
+        },
+        {
+          "path": "components/corners/corners.css",
+          "type": "registry:component",
+          "target": "@components/corners/corners.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#corners"
+    },
+    {
+      "name": "overlap",
+      "type": "registry:component",
+      "title": "Overlap",
+      "description": "A photo that follows the pointer. The letters change colour where it touches them.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/overlap/overlap.tsx",
+          "type": "registry:component",
+          "target": "@components/overlap/overlap.tsx"
+        },
+        {
+          "path": "components/overlap/overlap.css",
+          "type": "registry:component",
+          "target": "@components/overlap/overlap.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#overlap"
+    },
+    {
+      "name": "dots",
+      "type": "registry:component",
+      "title": "Dots",
+      "description": "Any photo in dots of one colour. Change src and one photo turns into the next.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/dots/dots.tsx",
+          "type": "registry:component",
+          "target": "@components/dots/dots.tsx"
+        },
+        {
+          "path": "components/dots/dots.css",
+          "type": "registry:component",
+          "target": "@components/dots/dots.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#dots"
+    },
+    {
       "name": "pile",
       "type": "registry:component",
       "title": "Pile",
@@ -22,13 +110,115 @@
           "type": "registry:component",
           "target": "@components/pile/pile.css"
         }
-      ]
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#pile"
+    },
+    {
+      "name": "freeze",
+      "type": "registry:component",
+      "title": "Freeze",
+      "description": "Drag a photo and it leaves copies behind.",
+      "files": [
+        {
+          "path": "components/freeze/freeze.tsx",
+          "type": "registry:component",
+          "target": "@components/freeze/freeze.tsx"
+        },
+        {
+          "path": "components/freeze/freeze.css",
+          "type": "registry:component",
+          "target": "@components/freeze/freeze.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#freeze"
+    },
+    {
+      "name": "drawers",
+      "type": "registry:component",
+      "title": "Drawers",
+      "description": "A project list where every row opens like a drawer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/drawers/drawers.tsx",
+          "type": "registry:component",
+          "target": "@components/drawers/drawers.tsx"
+        },
+        {
+          "path": "components/drawers/drawers.css",
+          "type": "registry:component",
+          "target": "@components/drawers/drawers.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#drawers"
+    },
+    {
+      "name": "receipt",
+      "type": "registry:component",
+      "title": "Receipt",
+      "description": "Pick what you need and it prints a receipt with the total.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/receipt/receipt.tsx",
+          "type": "registry:component",
+          "target": "@components/receipt/receipt.tsx"
+        },
+        {
+          "path": "components/receipt/receipt.css",
+          "type": "registry:component",
+          "target": "@components/receipt/receipt.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#receipt"
+    },
+    {
+      "name": "letter",
+      "type": "registry:component",
+      "title": "Letter",
+      "description": "A contact form that is one sentence. It always fits the page.",
+      "files": [
+        {
+          "path": "components/letter/letter.tsx",
+          "type": "registry:component",
+          "target": "@components/letter/letter.tsx"
+        },
+        {
+          "path": "components/letter/letter.css",
+          "type": "registry:component",
+          "target": "@components/letter/letter.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#letter"
+    },
+    {
+      "name": "clock",
+      "type": "registry:component",
+      "title": "Clock",
+      "description": "The time at your place. The page goes dark when you close.",
+      "files": [
+        {
+          "path": "components/clock/clock.tsx",
+          "type": "registry:component",
+          "target": "@components/clock/clock.tsx"
+        },
+        {
+          "path": "components/clock/clock.css",
+          "type": "registry:component",
+          "target": "@components/clock/clock.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#clock"
     },
     {
       "name": "knock",
       "type": "registry:component",
       "title": "Knock",
-      "description": "A word as wide as the page. Hit the letters and they find their way home.",
+      "description": "A giant word. Hit the letters and they find their way home.",
       "dependencies": [
         "motion"
       ],
@@ -43,7 +233,30 @@
           "type": "registry:component",
           "target": "@components/knock/knock.css"
         }
-      ]
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#knock"
+    },
+    {
+      "name": "press",
+      "type": "registry:component",
+      "title": "Press",
+      "description": "A project page. The name fills the screen, then the photos press it into a header.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "components/press/press.tsx",
+          "type": "registry:component",
+          "target": "@components/press/press.tsx"
+        },
+        {
+          "path": "components/press/press.css",
+          "type": "registry:component",
+          "target": "@components/press/press.css"
+        }
+      ],
+      "docs": "Set your colours and typeface in your CSS: --bruto-paper, --bruto-ink, --bruto-link, --bruto-font and --bruto-size. How to use it: https://github.com/ftosses/bruto-ui#press"
     }
   ]
 }

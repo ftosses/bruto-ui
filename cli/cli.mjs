@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 
-/** The free components are open to everybody. The rest live in a private repository, for people with an invitation. */
+/** The components are open to everybody. What isn't out yet lives in a private repository, for people with an invitation. */
 const FREE = "ftosses/bruto-ui", PRO = "bruto-ui/bruto-ui-pro";
 
 const HELP = `Bruto UI: brutalist website components for portfolios and studios.
@@ -52,7 +52,7 @@ async function catalogue(io, repo, token) {
 
 const noAccess = (token) => token
   ? `Your GitHub account can't see the private repository. Accept the invitation at https://github.com/${PRO}/invitations, or sign in with the account that was invited: gh auth login`
-  : "The rest of the components are private. If you have an invitation, install the GitHub CLI (https://cli.github.com) and sign in: gh auth login";
+  : "If you have an invitation to what isn't out yet, install the GitHub CLI (https://cli.github.com) and sign in: gh auth login";
 
 /** Where components go: the folder the project already has, or the usual one. */
 function componentsFolder(cwd) {
@@ -130,8 +130,8 @@ async function list(io) {
   if (!free) throw new Stop("Couldn't read the list from GitHub. Try again in a minute.");
   const show = (items) => { for (const i of items) io.log(`  ${i.name.padEnd(10)}${i.description}`); };
   io.log("Free"); show(free);
-  if (pro) { io.log("\nWith your invitation"); show(pro.filter((p) => !free.some((f) => f.name === p.name))); }
-  else io.log(`\n${noAccess(token)}`);
+  const more = (pro ?? []).filter((p) => !free.some((f) => f.name === p.name));
+  if (more.length) { io.log("\nWith your invitation"); show(more); }
   io.log("\nTo add one: npx bruto-ui add pile");
 }
 

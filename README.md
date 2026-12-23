@@ -1,8 +1,8 @@
 # Bruto UI
 
-Website components with taste. Start from one, then keep designing.
+A library of brutalist website components for portfolios and studios. Start from one, then keep designing.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/ftosses/bruto-ui/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ftosses/bruto-ui/actions) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-111111?style=flat-square)](LICENSE) ![React 19](https://img.shields.io/badge/React-19-111111?style=flat-square)
+[![CI](https://img.shields.io/github/actions/workflow/status/ftosses/bruto-ui/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ftosses/bruto-ui/actions) ![React 19](https://img.shields.io/badge/React-19-111111?style=flat-square)
 
 [![A pile of photos being thrown around the screen](.github/pile.gif)](https://brutoui.space)
 
@@ -12,35 +12,60 @@ Website components with taste. Start from one, then keep designing.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src=".github/pile.gif" alt="A pile of photos being thrown around" width="100%"><br><b><a href="components/pile">Pile</a></b> <sup>Free</sup><br><sub>Photos you can grab, throw and tidy up.</sub></td>
-<td width="50%" valign="top"><img src=".github/knock.gif" alt="The pointer hits the letters of a giant word and they bounce back" width="100%"><br><b><a href="components/knock">Knock</a></b> <sup>Free</sup><br><sub>A word as wide as the page. Hit the letters and they find their way home.</sub></td>
+<td width="50%" valign="top"><a href="#stretch"><img src=".github/stretch.jpg" alt="A full-screen menu. The word closest to the pointer gets taller." width="100%"></a><br><b>Stretch</b> · Menu<br><sub>A full-screen menu. The word closest to the pointer gets taller.</sub></td>
+<td width="50%" valign="top"><a href="#corners"><img src=".github/corners.jpg" alt="Four photos that grow as you get closer, then move to the corners." width="100%"></a><br><b>Corners</b> · Menu<br><sub>Four photos that grow as you get closer, then move to the corners.</sub></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src=".github/corners.gif" alt="Four photos fill the screen and grow as the pointer gets closer" width="100%"><br><b>Corners</b> <sup>Paid, coming soon</sup><br><sub>A menu made of four photos that grow as you get closer.</sub></td>
-<td width="50%" valign="top"><img src=".github/drawers.gif" alt="Rows of a project list open one by one like drawers" width="100%"><br><b>Drawers</b> <sup>Paid, coming soon</sup><br><sub>A project list where every row opens like a drawer.</sub></td>
+<td width="50%" valign="top"><a href="#overlap"><img src=".github/overlap.jpg" alt="A photo that follows the pointer. The letters change colour where it touches them." width="100%"></a><br><b>Overlap</b> · Hero<br><sub>A photo that follows the pointer. The letters change colour where it touches them.</sub></td>
+<td width="50%" valign="top"><a href="#dots"><img src=".github/dots.jpg" alt="Any photo in dots of one colour. Change src and one photo turns into the next." width="100%"></a><br><b>Dots</b> · Image<br><sub>Any photo in dots of one colour. Change src and one photo turns into the next.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="#pile"><img src=".github/pile.jpg" alt="A pile of photos you can grab, throw and tidy up." width="100%"></a><br><b>Pile</b> · Gallery<br><sub>A pile of photos you can grab, throw and tidy up.</sub></td>
+<td width="50%" valign="top"><a href="#freeze"><img src=".github/freeze.jpg" alt="Drag a photo and it leaves copies behind." width="100%"></a><br><b>Freeze</b> · Gallery<br><sub>Drag a photo and it leaves copies behind.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="#drawers"><img src=".github/drawers.jpg" alt="A project list where every row opens like a drawer." width="100%"></a><br><b>Drawers</b> · List<br><sub>A project list where every row opens like a drawer.</sub></td>
+<td width="50%" valign="top"><a href="#receipt"><img src=".github/receipt.jpg" alt="Pick what you need and it prints a receipt with the total." width="100%"></a><br><b>Receipt</b> · Prices<br><sub>Pick what you need and it prints a receipt with the total.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="#letter"><img src=".github/letter.jpg" alt="A contact form that is one sentence. It always fits the page." width="100%"></a><br><b>Letter</b> · Form<br><sub>A contact form that is one sentence. It always fits the page.</sub></td>
+<td width="50%" valign="top"><a href="#clock"><img src=".github/clock.jpg" alt="The time at your place. The page goes dark when you close." width="100%"></a><br><b>Clock</b> · Footer<br><sub>The time at your place. The page goes dark when you close.</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="#knock"><img src=".github/knock.jpg" alt="A giant word. Hit the letters and they find their way home." width="100%"></a><br><b>Knock</b> · Footer<br><sub>A giant word. Hit the letters and they find their way home.</sub></td>
+<td width="50%" valign="top"><a href="#press"><img src=".github/press.jpg" alt="A project page. The name fills the screen, then the photos press it into a header." width="100%"></a><br><b>Press</b> · Project page<br><sub>A project page. The name fills the screen, then the photos press it into a header.</sub></td>
 </tr>
 </table>
 
-Pile and Knock are free and their code is in this repo. Corners and Drawers are part of the paid library: you pay once. The first 100 people on [the waitlist](https://brutoui.space) get the founder price.
-
-More free ones will land here. Star the repo to find it again.
+All twelve are free. More are coming: [join the waitlist](https://brutoui.space) or star the repo to hear about them.
 
 ## Install
 
 You need React 19.
 
 ```bash
-npx bruto-ui add pile
-npx bruto-ui add knock
+npx bruto-ui add press
 ```
 
-If you prefer [shadcn](https://ui.shadcn.com/docs/installation): `npx shadcn@latest add ftosses/bruto-ui/pile`.
+Change `press` for any other name. To see them all: `npx bruto-ui list`. To let your coding agent do it, open [brutoui.space](https://brutoui.space), pick a component and press **Copy prompt**.
 
-By hand, copy the folder of the one you want from [`components`](components) and install Motion:
+If you prefer [shadcn](https://ui.shadcn.com/docs/installation): `npx shadcn@latest add ftosses/bruto-ui/press`.
 
-```bash
-npm install motion
+By hand, copy the folder of the one you want from [`components`](components) and install Motion with `npm install motion`. Freeze, Letter and Clock work without it.
+
+Then set your colours and your typeface in your CSS:
+
+```css
+:root {
+  --bruto-paper: #fff;
+  --bruto-ink: #000;
+  --bruto-link: #00f;
+  --bruto-font: "Your typeface", sans-serif;
+  --bruto-size: 18px;
+}
 ```
+
+Every option is explained at the top of each file.
 
 ## Pile
 
@@ -126,6 +151,170 @@ The word fills the width of whatever it is in, in the font of your page. Swipe t
 
 Screen readers get the plain word. With reduced motion, the letters stay still.
 
+## Stretch
+
+A full-screen menu. The word closest to the pointer gets taller. [Code](components/stretch)
+
+```tsx
+import { Stretch } from "@/components/stretch/stretch";
+
+<Stretch label="Main" current="/work" items={[
+  { href: "/work", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+]} />
+```
+
+In your CSS: `--stretch-gap`, `--stretch-height`.
+
+## Corners
+
+Four photos that grow as you get closer, then move to the corners. [Code](components/corners)
+
+```tsx
+import { Corners } from "@/components/corners/corners";
+
+<Corners open current="/" items={[
+  { href: "/chairs", label: "Chairs", image: "/chair.jpg" },
+  { href: "/tables", label: "Tables", image: "/table.jpg" },
+  { href: "/about", label: "About", image: "/studio.jpg" },
+  { href: "/contact", label: "Contact", image: "/door.jpg", ink: "#fff" },
+]} />
+```
+
+In your CSS: `--corners-paper`.
+
+## Overlap
+
+A photo that follows the pointer. The letters change colour where it touches them. [Code](components/overlap)
+
+```tsx
+import { Overlap } from "@/components/overlap/overlap";
+
+<Overlap title={["Objects", "at home"]} photos={[
+  { src: "/chair.jpg", alt: "Red chair", ink: "#00f" },
+  { src: "/candle.jpg", alt: "Folded candle", ink: "#ffd91a" },
+]} />
+```
+
+In your CSS: `--overlap-height`.
+
+## Dots
+
+Any photo in dots of one colour. Change src and one photo turns into the next. [Code](components/dots)
+
+```tsx
+import { Dots } from "@/components/dots/dots";
+
+<div style={{ height: "80vh" }}>
+  <Dots src="/chair.jpg" alt="Red chair" ink="#00f" gap={9} />
+</div>
+```
+
+In your CSS: `--dots-height`.
+
+## Freeze
+
+Drag a photo and it leaves copies behind. [Code](components/freeze)
+
+```tsx
+import { Freeze } from "@/components/freeze/freeze";
+
+<Freeze label="Photos" gap={16} photos={[
+  { src: "/chair.jpg", alt: "Red chair", ratio: 0.8 },
+  { src: "/table.jpg", alt: "White table", ratio: 1.3 },
+]} />
+```
+
+In your CSS: `--freeze-height`.
+
+## Drawers
+
+A project list where every row opens like a drawer. [Code](components/drawers)
+
+```tsx
+import { Drawers } from "@/components/drawers/drawers";
+
+<Drawers label="Projects" ratio={1.5} items={[
+  { href: "/chair", label: "Chair", note: "Painted beech", end: "2026", image: "/chair.jpg" },
+  { href: "/table", label: "Table", note: "Steel, rubber", end: "2025", image: "/table.jpg" },
+]} />
+```
+
+In your CSS: `--drawers-height`.
+
+## Receipt
+
+Pick what you need and it prints a receipt with the total. [Code](components/receipt)
+
+```tsx
+import { Receipt } from "@/components/receipt/receipt";
+
+<Receipt title="What do you need?" from="Your studio" action="Send this"
+  onSend={(picked, total) => console.log(picked, total)}
+  items={[
+    { id: "site", label: "Website", price: 2400, note: "Up to five pages" },
+    { id: "logo", label: "Logo", price: 900 },
+  ]} />
+```
+
+In your CSS: `--receipt-colour`, `--receipt-height`.
+
+## Letter
+
+A contact form that is one sentence. It always fits the page. [Code](components/letter)
+
+```tsx
+import { Letter } from "@/components/letter/letter";
+
+<Letter
+  parts={[
+    "Hi, I’m ", { name: "name", label: "Your name", placeholder: "your name" },
+    ". I need ", { name: "need", label: "What you need", placeholder: "a website", long: true },
+    ". Write to me at ", { name: "email", label: "Your email", placeholder: "you@example.com", type: "email" }, ".",
+  ]}
+  thanks={(d) => `Thanks, ${d.name}. Talk soon.`}
+  onSend={async (d) => {
+    const r = await fetch("/api/contact", { method: "POST", body: JSON.stringify(d) });
+    if (!r.ok) throw new Error();
+  }} />
+```
+
+In your CSS: `--letter-height`.
+
+## Clock
+
+The time at your place. The page goes dark when you close. [Code](components/clock)
+
+```tsx
+import { Clock } from "@/components/clock/clock";
+
+<Clock place="Buenos Aires" zone="America/Argentina/Buenos_Aires" days={[1, 2, 3, 4, 5]} from={10} to={18}>
+  <a href="mailto:hello@example.com">hello@example.com</a>
+</Clock>
+```
+
+In your CSS: `--clock-day`, `--clock-day-ink`, `--clock-height`, `--clock-night`, `--clock-night-ink`.
+
+## Press
+
+A project page. The name fills the screen, then the photos press it into a header. [Code](components/press)
+
+```tsx
+import { Press } from "@/components/press/press";
+
+<Press
+  title="Chair"
+  facts={["Furniture", "2026"]}
+  intro="A chair for people who never sit still."
+  photos={[
+    { src: "/chair.jpg", alt: "Red wooden chair", ratio: 16 / 9 },
+    { src: "/table.jpg", alt: "White table", ratio: 1, half: true },
+    { src: "/stairs.jpg", alt: "Pink stairs", ratio: 1, half: true },
+  ]}
+  next={{ label: "Stones", href: "/stones" }} />
+```
+
 ## Run the demo
 
 ```bash
@@ -138,6 +327,6 @@ npm install && npm run dev
 
 ## Licence
 
-The code in this repo is [MIT](LICENSE): use it in personal and client work, paid or not. The demo typeface is Inter Tight, under the [Open Font License](demo/fonts/OFL.txt). The demo photos, the name and the logo are not part of the licence.
+Use every component for free, forever, in personal and client work. You can change the code as much as you want. What you can't do is sell or republish the components on their own, or inside another library or template: [the licence](components/LICENSE.md) is short. Pile, Knock and the installer are [MIT](LICENSE). The demo typeface is Inter Tight, under the [Open Font License](demo/fonts/OFL.txt). The demo photos, the name and the logo are not part of the licence.
 
 Made by [@ftosses](https://x.com/ftosses).

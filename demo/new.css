@@ -1,0 +1,8 @@
+.end { position: relative; min-height: 100svh; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; overflow: clip; }
+.end__top { display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; }
+@media (max-width: 600px) { .end__top { grid-template-columns: 1fr; } }
+.print { position: relative; }
+.print__bar { position: absolute; left: 20px; bottom: 8px; display: flex; gap: 24px; background: var(--bruto-paper); padding: 0 10px; margin-left: -10px; }
+.print__bar button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.print__bar button[aria-pressed="true"] { text-decoration-thickness: 3px; }
+.print__bar button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

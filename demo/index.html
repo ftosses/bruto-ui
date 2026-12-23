@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All components, Bruto UI</title><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml">
+<style>html,body{height:100%;margin:0}body{display:flex;flex-direction:column;font:400 18px/1.3 "Helvetica Neue",Helvetica,Arial,sans-serif}nav{display:flex;flex-wrap:wrap;gap:0 24px;padding:6px 20px;border-bottom:1px solid #000}a{color:#00f;line-height:44px;text-underline-offset:3px}a[aria-current]{color:#000;text-decoration-thickness:3px}iframe{flex:1;border:0;width:100%}</style></head>
+<body><nav aria-label="Components"></nav><iframe name="view" title="Component"></iframe>
+<script>
+const all=[["Press","press"],["Clock","clock"],["Clock, Tokyo","clock.html?tokyo"],["Freeze","freeze"],["Receipt","receipt"],["Receipt, café","receipt.html?cafe"],["Letter","letter"],["Letter, table","letter.html?table"],["Stretch","stretch"],["Knock","knock"],["Knock, 404","knock.html?w=404"],["Overlap","overlap"],["Dots","dots"],["Dots, sizes","dots.html?sizes"],["Pile","pile"],["Corners","corners"],["Drawers","drawers"]];
+const nav=document.querySelector("nav"),view=document.querySelector("iframe");
+const show=a=>{nav.querySelector("[aria-current]")?.removeAttribute("aria-current");a.setAttribute("aria-current","true")};
+for(const[n,u]of all){const a=document.createElement("a");a.textContent=n;a.href="/"+(u.includes(".")?u:u+".html");a.target="view";a.onclick=()=>show(a);nav.append(a," ")}
+show(nav.firstElementChild);view.src=nav.firstElementChild.href;
+</script></body></html>

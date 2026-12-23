@@ -1,0 +1,1 @@
+.dots { display: block; width: 100%; height: var(--dots-height, 100svh); color: var(--bruto-ink); }

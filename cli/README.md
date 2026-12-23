@@ -12,6 +12,6 @@ The code is copied into your components folder, yours to change. If a component 
 - `--path <folder>` puts it somewhere else.
 - `--overwrite` replaces files you already have. Without it, your changes are safe.
 
-Pile and Knock are free. The rest are in early access: if you have an invitation, sign in with the [GitHub CLI](https://cli.github.com) first, with `gh auth login`. Your sign-in is only sent to GitHub.
+All the components are free.
 
 [Code](https://github.com/ftosses/bruto-ui/tree/main/cli) · MIT

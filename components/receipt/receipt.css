@@ -1,0 +1,27 @@
+.receipt { display: grid; grid-template-columns: 1.35fr 1fr; min-height: var(--receipt-height, 100svh); font-family: var(--bruto-font); font-weight: 400; color: var(--bruto-ink); }
+.receipt p, .receipt ul { margin: 0; padding: 0; list-style: none; }
+.receipt__list { min-width: 0; margin: 0; padding: 20px; border: 0; display: flex; flex-direction: column; }
+.receipt__list legend { float: left; padding: 0 0 20px; font-size: var(--bruto-size); }
+.receipt__pick { position: relative; clear: both; flex: 1; min-height: 56px; display: flex; align-items: center; gap: .35em; border-top: 1px solid currentColor; font-size: clamp(30px, 5.1vw, 92px); line-height: 1; letter-spacing: -.045em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.receipt__pick:last-child { border-bottom: 1px solid currentColor; }
+.receipt__pick input { appearance: none; -webkit-appearance: none; flex: none; width: .62em; height: .62em; margin: 0; font: inherit; color: inherit; border: max(2px, .045em) solid currentColor; border-radius: 0; background: none; cursor: inherit; }
+.receipt__pick:has(input:checked) { color: var(--receipt-colour, var(--bruto-link)); }
+.receipt__pick input:checked { background: currentColor; }
+.receipt__pick:has(input:focus-visible) { outline: 3px solid var(--bruto-link); outline-offset: -3px; }
+.receipt__pick input:focus { outline: none; }
+.receipt__price { margin-left: auto; font-size: var(--bruto-size); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.receipt__out { background: var(--receipt-colour, var(--bruto-link)); padding: 0 clamp(16px, 4vw, 64px) 40px; }
+.receipt__paper { position: sticky; top: 0; max-width: 460px; margin: 0 auto; padding: 32px 24px 44px; background: #fff; color: #000; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.3; font-variant-numeric: tabular-nums;
+  /* Torn at the bottom. */
+  --tooth: 14px; mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth) + 1px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x; }
+.receipt__from { padding-bottom: 20px !important; white-space: pre-line; }
+.receipt__paper li { overflow: hidden; }
+.receipt__paper li > div, .receipt__total { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px dashed #000; }
+.receipt__paper small { display: block; font-size: .8em; color: #555; }
+.receipt__paper .receipt__total { padding: 18px 0 10px; align-items: baseline; border-top: 2px solid #000; }
+.receipt__total output { font-size: 2.6em; line-height: 1; letter-spacing: -.045em; }
+.receipt__paper button { width: 100%; min-height: 52px; margin-top: 14px; border: 0; border-radius: 0; background: #000; color: #fff; font: inherit; cursor: pointer; }
+.receipt__paper button:hover:enabled { background: var(--receipt-colour, var(--bruto-link)); }
+.receipt__paper button:disabled { background: #fff; color: #555; box-shadow: inset 0 0 0 1px #555; cursor: default; }
+.receipt__paper button:focus-visible { outline: 3px solid var(--bruto-link); outline-offset: 3px; }
+@media (max-width: 760px) { .receipt { grid-template-columns: 1fr; } .receipt__pick { flex: none; min-height: 64px; font-size: clamp(30px, 10.5vw, 60px); } }

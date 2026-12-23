@@ -1,0 +1,9 @@
+.freeze { position: relative; font-family: var(--bruto-font); color: var(--bruto-ink); }
+.freeze__stage { display: block; width: 100%; height: var(--freeze-height, calc(100svh - 56px)); min-height: 360px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.freeze__stage:active { cursor: grabbing; }
+.freeze__stage:focus-visible { outline: 3px solid var(--bruto-link); outline-offset: -3px; }
+.freeze__bar { display: flex; gap: 0 28px; padding: 6px 20px; }
+.freeze__bar button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--bruto-link); font: inherit; font-size: var(--bruto-size); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+.freeze__bar button:hover { text-decoration-thickness: 2px; }
+.freeze__bar button:focus-visible { outline: 3px solid var(--bruto-link); outline-offset: 2px; }
+.freeze__sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

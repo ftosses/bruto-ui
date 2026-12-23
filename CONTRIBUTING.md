@@ -15,4 +15,4 @@ npm run build
 - It has to work with a mouse, touch and the keyboard, and with reduced motion.
 - `npm run build` has to pass.
 
-What you contribute is under the [MIT licence](LICENSE).
+What you contribute is under the licence of the component you change: [MIT](LICENSE) for Pile, Knock and the installer, and [the Bruto UI licence](components/LICENSE.md) for the rest.
