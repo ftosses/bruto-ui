@@ -1,0 +1,16 @@
+{
+  "name": "bruto-ui",
+  "version": "0.1.0",
+  "description": "Add Bruto UI components to your project: brutalist website components for portfolios and studios.",
+  "type": "module",
+  "bin": { "bruto-ui": "bin.mjs" },
+  "files": ["bin.mjs", "cli.mjs"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["react", "components", "brutalist", "portfolio", "ui"],
+  "author": "Tomas Osses",
+  "license": "MIT",
+  "homepage": "https://brutoui.space",
+  "repository": { "type": "git", "url": "git+https://github.com/ftosses/bruto-ui.git", "directory": "cli" },
+  "bugs": "https://github.com/ftosses/bruto-ui/issues"
+}

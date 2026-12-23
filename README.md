@@ -27,14 +27,16 @@ More free ones will land here. Star the repo to find it again.
 
 ## Install
 
-You need React 19. If your project uses [shadcn](https://ui.shadcn.com/docs/installation):
+You need React 19.
 
 ```bash
-npx shadcn@latest add ftosses/bruto-ui/pile
-npx shadcn@latest add ftosses/bruto-ui/knock
+npx bruto-ui add pile
+npx bruto-ui add knock
 ```
 
-If it doesn't, copy the folder of the one you want from [`components`](components) and install Motion:
+If you prefer [shadcn](https://ui.shadcn.com/docs/installation): `npx shadcn@latest add ftosses/bruto-ui/pile`.
+
+By hand, copy the folder of the one you want from [`components`](components) and install Motion:
 
 ```bash
 npm install motion
