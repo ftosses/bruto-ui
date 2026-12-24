@@ -1,9 +1,71 @@
-.overlap { position: relative; height: var(--overlap-height, 100svh); min-height: 420px; overflow: clip; font-family: var(--bruto-font); font-weight: 400; color: var(--bruto-ink); touch-action: pan-y; }
-.overlap__title { position: absolute; left: 0; top: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 20px; display: flex; flex-direction: column; justify-content: center; font-weight: inherit; pointer-events: none; }
-.overlap__line { display: block; line-height: .86; letter-spacing: -.05em; white-space: nowrap; }
-.overlap__photo { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 0; background: none; overflow: hidden; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.overlap__face { position: absolute; inset: 0; }
-.overlap__face img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Its own layer: without it, moving leaves a hairline behind in Chrome. */
-.overlap__photo { will-change: transform; }
-.overlap__photo:focus-visible { outline: 4px solid var(--bruto-link); outline-offset: 4px; }
+.overlap {
+  position: relative;
+  height: var(--overlap-height, 100svh);
+  min-height: 420px;
+  overflow: clip;
+  font-family: var(--bruto-font, Helvetica, Arial, sans-serif);
+  font-weight: 400;
+  color: var(--bruto-ink, #000);
+  touch-action: pan-y pinch-zoom;
+}
+.overlap__title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-weight: inherit;
+  pointer-events: none;
+}
+.overlap__line {
+  display: block;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+.overlap__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  /* Its own layer: without it, moving leaves a hairline behind in Chrome. */
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.overlap__face {
+  position: absolute;
+  inset: 0;
+}
+.overlap__face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+button.overlap__photo {
+  cursor: pointer;
+}
+.overlap__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.overlap__photo:focus-visible {
+  outline: 4px solid var(--bruto-link, #00f);
+  outline-offset: 4px;
+}

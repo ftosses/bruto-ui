@@ -1,15 +1,68 @@
-.corners { position: fixed; inset: 0; z-index: 10; pointer-events: none; font-family: var(--bruto-font); font-weight: 400; }
-.corners ul { list-style: none; margin: 0; padding: 0; }
-.corners__link {
-  position: absolute; left: 0; top: 0; overflow: hidden; pointer-events: auto; text-decoration: none;
-  background: var(--corners-paper, var(--bruto-paper)); color: var(--bruto-ink);
-  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; touch-action: pan-y;
+.corners,
+.corners * {
+  box-sizing: border-box;
 }
-.corners__link img { position: absolute; left: 0; top: 0; max-width: none; object-fit: cover; }
-.corners__link svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
-.corners__link text { letter-spacing: -3px; }
+.corners {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  font-family: var(--bruto-font, Helvetica, Arial, sans-serif);
+  font-weight: 400;
+}
+.corners ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.corners__link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  text-decoration: none;
+  background: var(--corners-paper, var(--bruto-paper, #fff));
+  color: var(--bruto-ink, #000);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.corners__link img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  object-fit: cover;
+}
+.corners__link svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.corners__link text {
+  letter-spacing: -3px;
+}
 /* Settled in the corners: only words. */
-.corners[data-settled="true"] img { visibility: hidden; }
-.corners[data-settled="true"] .corners__link[aria-current] text { text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 12px; }
-@media (hover: hover) { .corners[data-settled="true"] .corners__link:hover { color: var(--bruto-link) !important; } }
-.corners__link:focus-visible { outline: 3px solid var(--bruto-link); outline-offset: -4px; z-index: 3 !important; }
+.corners[data-settled="true"] img {
+  visibility: hidden;
+}
+.corners[data-settled="true"] .corners__link[aria-current] text {
+  text-decoration: underline;
+  text-decoration-thickness: 5px;
+  text-underline-offset: 12px;
+}
+@media (hover: hover) {
+  .corners[data-settled="true"] .corners__link:hover {
+    color: var(--bruto-link, #00f) !important;
+  }
+}
+.corners__link:focus-visible {
+  outline: 3px solid var(--bruto-link, #00f);
+  outline-offset: -4px;
+  z-index: 3 !important;
+}

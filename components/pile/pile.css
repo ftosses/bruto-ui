@@ -1,42 +1,151 @@
+.pile,
+.pile * {
+  box-sizing: border-box;
+}
 /* Change the look with --bruto-font, --bruto-ink, --bruto-link, --bruto-paper and --bruto-size. Height: --pile-height. */
-.pile { position: relative; font-family: var(--bruto-font, inherit); color: var(--bruto-ink, inherit); }
-.pile__stage { position: relative; height: var(--pile-height, 80svh); min-height: 420px; overflow: clip; list-style: none; margin: 0; padding: 0; }
-.pile__card { position: absolute; left: 50%; top: calc(50% + var(--head, 0px) / 2); translate: -50% -50%; }
+.pile {
+  position: relative;
+  font-family: var(--bruto-font, inherit);
+  color: var(--bruto-ink, inherit);
+}
+.pile__stage {
+  position: relative;
+  height: var(--pile-height, 80svh);
+  min-height: 420px;
+  overflow: clip;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pile__card {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--head, 0px) / 2);
+  translate: -50% -50%;
+}
 .pile__grip {
-  display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; color: inherit;
-  font: inherit; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   /* A sideways start grabs the card. A vertical start scrolls the page. */
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
-.pile__grip:active { cursor: grabbing; }
-.pile__grip > * { pointer-events: none; }
-.pile__grip:focus-visible { outline: 4px solid var(--bruto-link, #00f); outline-offset: 4px; box-shadow: 0 0 0 4px var(--bruto-paper, #fff); }
-.pile__bar { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.pile__grip:active {
+  cursor: grabbing;
+}
+.pile__grip > * {
+  pointer-events: none;
+}
+.pile__grip:focus-visible {
+  outline: 4px solid var(--bruto-link, #00f);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--bruto-paper, #fff);
+}
+.pile__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
 .pile__bar button {
-  min-height: 44px; padding: 0; border: 0; background: none; color: var(--bruto-link, #00f); font: inherit; font-size: var(--bruto-size, 1em);
-  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bruto-link, #00f);
+  font: inherit;
+  font-size: var(--bruto-size, 1em);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
-.pile__bar button:hover { text-decoration-thickness: 2px; }
-.pile__bar button:active { color: var(--bruto-ink, inherit); }
-.pile__bar button:focus-visible { outline: 3px solid var(--bruto-link, #00f); outline-offset: 2px; }
-.pile__sr { position: absolute; left: 0; bottom: 0; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) {
+  .pile__bar button:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+.pile__bar button:active {
+  color: var(--bruto-ink, inherit);
+}
+.pile__bar button:focus-visible {
+  outline: 3px solid var(--bruto-link, #00f);
+  outline-offset: 2px;
+}
+.pile__sr {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Drifting. --drift goes from 0 to 1, so cards slow down to a stop and never snap. */
-@property --drift { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --drift {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
   /* Always its own layer: switching it on and off leaves a stray line behind in Chrome. */
-  .pile__grip { will-change: translate, rotate; --drift: 0; --far: calc((5px + var(--depth) * .9px) * var(--drift)); transition: --drift .35s ease-out; }
+  .pile__grip {
+    will-change: translate, rotate;
+    --drift: 0;
+    --far: calc((5px + var(--depth) * 0.9px) * var(--drift));
+    transition: --drift 0.35s ease-out;
+  }
   .pile__stage[data-float] .pile__grip {
-    --drift: 1; transition: --drift 1.2s ease-in-out;
-    animation: pile-drift calc(6s + var(--pace) * 4s) calc(var(--pace) * -10s) ease-in-out infinite, pile-sway calc(7s + var(--pace) * 5s) calc(var(--pace) * -23s) ease-in-out infinite alternate;
+    --drift: 1;
+    transition: --drift 1.2s ease-in-out;
+    animation:
+      pile-drift calc(6s + var(--pace) * 4s) calc(var(--pace) * -10s) ease-in-out infinite,
+      pile-sway calc(7s + var(--pace) * 5s) calc(var(--pace) * -23s) ease-in-out infinite alternate;
+  }
+  .pile__stage[data-unseen] .pile__grip {
+    animation-play-state: paused;
   }
   /* In the hand, open or under the keyboard: still. */
-  .pile__stage[data-float] :is(.pile__grip:active, .pile__grip:focus-visible, [data-held] > .pile__grip) { --drift: 0; transition: --drift .2s ease-out; }
+  .pile__stage[data-float]
+    :is(.pile__grip:active, .pile__grip:focus-visible, [data-held] > .pile__grip) {
+    --drift: 0;
+    transition: --drift 0.2s ease-out;
+  }
 }
 @keyframes pile-drift {
-  0%, 100% { translate: 0 calc(var(--far) * -1); }
-  25% { translate: calc(var(--far) * .7) 0; }
-  50% { translate: 0 var(--far); }
-  75% { translate: calc(var(--far) * -.7) 0; }
+  0%,
+  100% {
+    translate: 0 calc(var(--far) * -1);
+  }
+  25% {
+    translate: calc(var(--far) * 0.7) 0;
+  }
+  50% {
+    translate: 0 var(--far);
+  }
+  75% {
+    translate: calc(var(--far) * -0.7) 0;
+  }
 }
-@keyframes pile-sway { from { rotate: calc(var(--drift) * -1.1deg); } to { rotate: calc(var(--drift) * 1.1deg); } }
+@keyframes pile-sway {
+  from {
+    rotate: calc(var(--drift) * -1.1deg);
+  }
+  to {
+    rotate: calc(var(--drift) * 1.1deg);
+  }
+}

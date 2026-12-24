@@ -1,1 +1,10 @@
-.dots { display: block; width: 100%; height: var(--dots-height, 100svh); color: var(--bruto-ink); }
+.dots,
+.dots * {
+  box-sizing: border-box;
+}
+.dots {
+  display: block;
+  width: 100%;
+  height: var(--dots-height, 100svh);
+  color: var(--bruto-ink, #000);
+}

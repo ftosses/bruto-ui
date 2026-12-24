@@ -1,10 +1,68 @@
-.stretch { height: var(--stretch-height, 100svh); min-height: 320px; font-family: var(--bruto-font); color: var(--bruto-ink); }
-.stretch ul { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--stretch-gap, 14px); margin: 0; padding: var(--stretch-gap, 14px); list-style: none; font-weight: 400; }
-.stretch li { flex: 1 1 0; min-height: 0; }
-.stretch a { position: relative; display: block; height: 100%; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
-.stretch svg { display: block; width: 100%; height: 100%; overflow: visible; fill: currentColor; }
-.stretch text { letter-spacing: 0; }
-.stretch li[data-near] { color: var(--bruto-link); }
-.stretch a[aria-current]::after { content: ""; position: absolute; inset: auto 0 calc(var(--stretch-gap, 14px) / -2 - 2px); height: 4px; background: currentColor; }
-.stretch a:focus-visible { outline: 3px solid var(--bruto-link); outline-offset: 3px; }
-.stretch__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stretch {
+  height: var(--stretch-height, 100svh);
+  min-height: 320px;
+  font-family: var(--bruto-font, Helvetica, Arial, sans-serif);
+  color: var(--bruto-ink, #000);
+}
+.stretch ul {
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--stretch-gap, 14px);
+  margin: 0;
+  padding: var(--stretch-gap, 14px);
+  list-style: none;
+  font-weight: 400;
+}
+.stretch li {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.stretch a {
+  position: relative;
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stretch svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+}
+.stretch text {
+  letter-spacing: 0;
+}
+.stretch li[data-near] {
+  color: var(--bruto-link, #00f);
+}
+.stretch a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--stretch-gap, 14px) / -2 - 2px);
+  height: 4px;
+  background: currentColor;
+}
+.stretch a:focus-visible {
+  outline: 3px solid var(--bruto-link, #00f);
+  outline-offset: 3px;
+}
+.stretch__plain {
+  font-size: clamp(40px, 12vw, 160px);
+  line-height: 1;
+  white-space: nowrap;
+}
+.stretch__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

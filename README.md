@@ -37,7 +37,7 @@ A library of brutalist website components for portfolios and studios. Start from
 </tr>
 </table>
 
-All twelve are free. More are coming: [join the waitlist](https://brutoui.space) or star the repo to hear about them.
+These twelve are free. There are 68 more, and a whole portfolio website: [see them all](https://brutoui.space/pricing).
 
 ## Install
 
@@ -65,7 +65,7 @@ Then set your colours and your typeface in your CSS:
 }
 ```
 
-Every option is explained at the top of each file.
+Every option is explained at the top of each file. All the components also take `className`, `style` and any other attribute of their main element, like `id` or `data-*`.
 
 ## Pile
 

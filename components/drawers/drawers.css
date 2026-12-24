@@ -1,16 +1,107 @@
-.drawers { height: var(--drawers-height, 100svh); min-height: calc(var(--rows) * var(--shut)); display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; font-family: var(--bruto-font); font-size: var(--bruto-size); color: var(--bruto-ink); --shut: 44px; }
-.drawers__row { position: relative; flex: 0 1 var(--shut); min-height: var(--shut); overflow: clip; border-top: 1px solid var(--bruto-ink); transition: flex-grow .42s cubic-bezier(.23, 1, .32, 1); }
-.drawers__row[data-open="true"] { flex-grow: 1; }
-.drawers__link { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr auto; align-items: start; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.drawers__link span { position: relative; z-index: 1; justify-self: start; padding: 0 10px; background: var(--bruto-paper); /* Readable over any photo. */ line-height: calc(var(--shut) - 1px); }
-.drawers__row[data-open="true"] .drawers__link span:first-child { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; color: var(--bruto-link); }
+.drawers,
+.drawers * {
+  box-sizing: border-box;
+}
+.drawers {
+  height: var(--drawers-height, 100svh);
+  min-height: calc(var(--rows) * var(--shut));
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--bruto-font, Helvetica, Arial, sans-serif);
+  font-size: var(--bruto-size, 1.125rem);
+  color: var(--bruto-ink, #000);
+  --shut: 44px;
+  --open: calc(var(--drawers-height, 100svh) - (var(--rows) - 1) * var(--shut));
+}
+.drawers__row {
+  position: relative;
+  flex: 0 1 var(--shut);
+  min-height: var(--shut);
+  overflow: clip;
+  border-top: 1px solid var(--bruto-ink, #000);
+  transition: flex-grow 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.drawers__row[data-open="true"] {
+  flex-grow: 1;
+}
+.drawers__link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) fit-content(40%);
+  align-items: start;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.drawers__link span {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  max-width: 100%;
+  padding: 0 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: var(--bruto-paper, #fff); /* Readable over any photo. */
+  line-height: calc(var(--shut) - 1px);
+}
+.drawers__link span:empty {
+  visibility: hidden;
+}
+.drawers__row[data-open="true"] .drawers__link span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  color: var(--bruto-link, #00f);
+}
 /* Always as tall as an open drawer, so opening uncovers the photo instead of stretching it. */
-.drawers__photo { position: absolute; left: 0; top: 0; height: var(--open); aspect-ratio: var(--ratio, 1); pointer-events: none; }
+.drawers__photo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--open);
+  aspect-ratio: var(--ratio, 1);
+  pointer-events: none;
+}
 /* Shut, a drawer shows a strip from the middle of its photo. */
-.drawers__photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: translateY(calc(var(--shut) / 2 - 50%)); transition: transform .42s cubic-bezier(.23, 1, .32, 1); }
-.drawers__row[data-open="true"] img { transform: none; }
+.drawers__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(calc(var(--shut) / 2 - 50%));
+  transition: transform 0.42s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.drawers__row[data-open="true"] img {
+  transform: none;
+}
 /* A frame on top of everything: a plain outline would go under the photo. */
-.drawers__link:focus-visible { outline: none; }
-.drawers__link:focus-visible::after { content: ""; position: absolute; inset: 1px; z-index: 2; border: 3px solid var(--bruto-link); pointer-events: none; }
-@media (max-width: 600px) { .drawers__link { grid-template-columns: 1fr auto; } .drawers__link span:nth-of-type(2) { display: none; } }
-@media (prefers-reduced-motion: reduce) { .drawers__row, .drawers__photo img { transition: none; } }
+.drawers__link:focus-visible {
+  outline: none;
+}
+.drawers__link:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 2;
+  border: 3px solid var(--bruto-link, #00f);
+  pointer-events: none;
+}
+@media (max-width: 600px) {
+  .drawers__link {
+    grid-template-columns: minmax(0, 1fr) fit-content(40%);
+  }
+  .drawers__link span:nth-of-type(2) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawers__row,
+  .drawers__photo img {
+    transition: none;
+  }
+}

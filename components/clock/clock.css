@@ -1,21 +1,144 @@
-.clock { --a: var(--clock-day, var(--bruto-paper)); --b: var(--clock-day-ink, var(--bruto-ink)); box-sizing: border-box; height: var(--clock-height, 100svh); min-height: 440px; padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: var(--bruto-font); font-size: var(--bruto-size); font-weight: 400; background: var(--a); color: var(--b); }
-.clock[data-open="false"] { --a: var(--clock-night, #000); --b: var(--clock-night-ink, #fff); }
-.clock p { margin: 0; }
-.clock a, .clock button { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.clock__top { display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; line-height: 1.3; }
-.clock__box { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.clock__time { display: inline-block; white-space: nowrap; line-height: .76; }
+.clock {
+  --a: var(--clock-day, var(--bruto-paper, #fff));
+  --b: var(--clock-day-ink, var(--bruto-ink, #000));
+  box-sizing: border-box;
+  height: var(--clock-height, 100svh);
+  min-height: 440px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: var(--bruto-font, Helvetica, Arial, sans-serif);
+  font-size: var(--bruto-size, 1.125rem);
+  font-weight: 400;
+  background: var(--a);
+  color: var(--b);
+}
+.clock[data-open="false"] {
+  --a: var(--clock-night, #000);
+  --b: var(--clock-night-ink, #fff);
+}
+.clock p {
+  margin: 0;
+}
+.clock a,
+.clock__foot button {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.clock__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.clock__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.clock__box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.clock__time {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 0.76;
+}
 /* Every digit gets the same room, so the time never moves sideways. */
-.clock__time span { display: inline-block; width: .6em; text-align: center; }
-.clock__time span:nth-child(3) { width: .28em; }
+.clock__time span {
+  display: inline-block;
+  width: 0.6em;
+  text-align: center;
+}
+.clock__time span:nth-child(3) {
+  width: 0.28em;
+}
 /* The whole day on one line. The thick part is when the door is open. */
-.clock__day { position: relative; height: 44px; }
-.clock__day::before { content: ""; position: absolute; inset: 21px 0 auto; height: 2px; background: currentColor; }
-.clock__hours { position: absolute; top: 15px; height: 14px; left: calc(11px + var(--from) * (100% - 22px)); width: calc((var(--to) - var(--from)) * (100% - 22px)); background: currentColor; }
-.clock input { appearance: none; -webkit-appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; cursor: ew-resize; touch-action: pan-y; }
-.clock input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 44px; border: 3px solid var(--b); border-radius: 0; background: var(--a); }
-.clock input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 44px; border: 3px solid var(--b); border-radius: 0; background: var(--a); }
-.clock input:focus-visible, .clock a:focus-visible, .clock button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-.clock__foot { display: flex; justify-content: space-between; align-items: center; min-height: 30px; font-variant-numeric: tabular-nums; }
-.clock button { min-height: 30px; padding: 0 8px; border: 0; background: none; font: inherit; cursor: pointer; }
-@media (max-width: 600px) { .clock__top { grid-template-columns: 1fr 1fr; } .clock__top > div { grid-column: 1 / -1; } }
+.clock__day {
+  position: relative;
+  height: 44px;
+}
+.clock__day::before {
+  content: "";
+  position: absolute;
+  inset: 21px 0 auto;
+  height: 2px;
+  background: currentColor;
+}
+.clock__hours {
+  position: absolute;
+  top: 15px;
+  height: 14px;
+  left: calc(11px + var(--from) * (100% - 22px));
+  width: calc((var(--to) - var(--from)) * (100% - 22px));
+  background: currentColor;
+}
+.clock__day input {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.clock__day input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 44px;
+  border: 3px solid var(--b);
+  border-radius: 0;
+  background: var(--a);
+}
+.clock__day input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 22px;
+  height: 44px;
+  border: 3px solid var(--b);
+  border-radius: 0;
+  background: var(--a);
+}
+.clock__day input:focus-visible,
+.clock a:focus-visible,
+.clock__foot button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+.clock__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.clock__foot button {
+  min-height: 30px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .clock__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .clock__top > div {
+    grid-column: 1 / -1;
+  }
+}
