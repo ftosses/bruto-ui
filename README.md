@@ -315,6 +315,8 @@ import { Press } from "@/components/press/press";
   next={{ label: "Stones", href: "/stones" }} />
 ```
 
+Add `legible` and the name gets smaller instead of flatter once it reaches its normal proportions, so it stays easy to read as a header.
+
 ## Run the demo
 
 ```bash

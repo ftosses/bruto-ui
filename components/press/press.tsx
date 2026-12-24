@@ -23,6 +23,8 @@ export type PressProps = {
   /** The opening paragraph. */
   intro?: ReactNode;
   photos: PressPhoto[];
+  /** Once the name has its normal proportions, it gets smaller instead of flatter, so it stays easy to read. */
+  legible?: boolean;
   /** The project after this one. Its name grows from the bottom of the page. */
   next?: PressNext;
   /** Called instead of following the link to the next project. */
@@ -37,13 +39,13 @@ function fit(el: HTMLElement) {
   const up = m.actualBoundingBoxAscent, h = up + m.actualBoundingBoxDescent;
   // Where the ink starts inside a line that is exactly 100px tall.
   const top = 50 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 - up;
-  return (x: number, y: number, W: number, H: number) => {
-    const sx = W / w, sy = Math.max(0, H) / h;
+  return (x: number, y: number, W: number, H: number, legible = false) => {
+    const sy = Math.max(0, H) / h, sx = legible ? Math.min(W / w, sy) : W / w;
     el.style.transform = `translate(${x + l * sx}px,${y - top * sy}px) scale(${sx},${sy})`;
   };
 }
 
-export function Press({ title, facts = [], intro, photos, next, onNext }: PressProps) {
+export function Press({ title, facts = [], intro, photos, legible, next, onNext }: PressProps) {
   const still = useReducedMotion() ?? false;
   const root = useRef<HTMLElement>(null);
 
@@ -63,7 +65,7 @@ export function Press({ title, facts = [], intro, photos, next, onNext }: PressP
         const p = Math.min(pad, h * 0.16);
         paper.style.transform = `scaleY(${h / bar})`;
         rule.style.transform = `translateY(${h}px)`;
-        a(pad, p, W, h - p * 2);
+        a(pad, p, W, h - p * 2, legible);
         if (!link || !b) return;
         const seen = still ? tall : Math.min(tall, Math.max(0, innerHeight - link.getBoundingClientRect().top - foot!.offsetHeight));
         const q = Math.min(pad, seen * 0.16);
@@ -82,7 +84,7 @@ export function Press({ title, facts = [], intro, photos, next, onNext }: PressP
     addEventListener("scroll", wake, { passive: true });
     addEventListener("resize", read);
     return () => { live = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("scroll", wake); removeEventListener("resize", read); };
-  }, [title, next?.label, still, facts.length]);
+  }, [title, next?.label, still, legible, facts.length]);
 
   const go = (e: MouseEvent) => {
     if (!next || !onNext || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
